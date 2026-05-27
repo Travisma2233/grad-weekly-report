@@ -1,4 +1,4 @@
-# grad-weekly-report
+# grad-weekly-report-skills
 
 一个面向研究生的「周报 / 组会汇报」生成 skill，**默认同时产出 PDF 报告和 PPTX 幻灯片**，两份交付物从同一份内容计划生成，口径完全一致。
 
