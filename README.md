@@ -87,9 +87,17 @@ grad-weekly-report/
     └── grad-weekly-report/
         ├── SKILL.md                       # 主入口，6 步工作流
         └── references/
-            ├── report_template.md         # PDF 正文模板
-            └── slide_outline.md           # PPTX 默认骨架
+            ├── report_template.md         # PDF 正文模板（本项目）
+            ├── slide_outline.md           # PPTX 默认骨架（本项目）
+            ├── stance.md                  # 证据优先的论证立场（改编自 nature-skills）
+            ├── writing_workflow.md        # 8 步写作流程（改编自 nature-skills）
+            ├── output_format.md           # 输出格式约定（改编自 nature-skills）
+            ├── ethics.md                  # 引用/数据/AI 边界（改编自 nature-skills）
+            └── pptx_construction.md       # python-pptx 工具链与自审 loop（改编自 nature-paper2ppt）
 ```
+
+> `references/` 中标注「改编自 nature-skills」的文件遵循上游 MIT 协议，
+> 归属 © Yuan Yizhe，本项目仅作小幅裁剪以适配周报场景。
 
 ---
 

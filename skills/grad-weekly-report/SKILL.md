@@ -6,6 +6,10 @@ author: grad-weekly-report contributors
 license: MIT
 ---
 
+> **致谢**：本 skill 的 stance / workflow / ethics / PPTX 构建参考素材改编自
+> [nature-skills](https://github.com/Yuan1z0825/nature-skills) (MIT © Yuan Yizhe)，
+> 详见 `references/` 与项目根目录 `LICENSE`。
+
 # Purpose
 
 Turn a graduate student's raw weekly material (实验记录、代码改动、训练曲线、阅读笔记、未完成事项) into a tight, advisor-ready weekly report. Default deliverable: a **PDF report** + a **PPTX deck** built from the same content backbone. Never stop at an outline — produce the actual `.pdf` and `.pptx` files unless the user explicitly says "outline only".
@@ -73,6 +77,16 @@ If a required Python package is missing, install it with `pip install --quiet ..
 
 Run all 6 steps every time. Do not skip planning even if the user asks for slides immediately.
 
+### 0. Load shared stance (always)
+
+Before step 1, Read these three short files once per session — they encode the non-negotiable stance the report must follow:
+
+- [references/stance.md](references/stance.md) — *evidence-first, no fabrication*. Same stance the report must hold.
+- [references/ethics.md](references/ethics.md) — citation / AI usage / data integrity boundaries. Apply to any paper or dataset you mention in the report.
+- [references/output_format.md](references/output_format.md) — default output framing conventions.
+
+These three are the "always_load" core, lifted from nature-skills. The remaining references (below) are loaded on demand.
+
 ### 1. Intake (one short turn)
 
 In one short message, confirm:
@@ -102,6 +116,8 @@ If a field has no real content, write `（本周无）` rather than padding.
 
 Use [references/report_template.md](references/report_template.md) as the structure. Fill it from the content plan in step 2. Keep total length to **≤ 2 A4 pages** at 11pt unless the user asks for more.
 
+如果对"怎么把零散素材组织成有论证链的段落"没有把握，临时 Read [references/writing_workflow.md](references/writing_workflow.md) 的 8 步法（planning 1–3、drafting 4–6、checking 7–8），按其中 step 1–3 先写 one-sentence argument，再扩成各节。
+
 Writing rules:
 - 每个"进展" bullet 必须能回答 *做了什么 → 证据是什么 → 含义是什么*。
 - 数字、p 值、acc、loss、样本量、commit hash 必须来自用户提供的素材；不要四舍五入修饰。
@@ -111,6 +127,8 @@ Writing rules:
 ### 4. Generate the PPTX
 
 Use [references/slide_outline.md](references/slide_outline.md) as the default deck skeleton. Map the content plan onto slides one-to-one — same headline, same numbers, same evidence — so the deck and the PDF are obviously the same report.
+
+遇到具体工具问题（python-pptx 的 16:9 设置、字号策略、图表插入、文本溢出处理、headless 预览等），查阅 [references/pptx_construction.md](references/pptx_construction.md)（来自 nature-paper2ppt 的 PPTX 工具链与自审 loop，已按周报场景裁剪）。
 
 Slide rules (enforce in `python-pptx`):
 - 16:9, 标题 28–32pt, 正文 18–22pt, 备注栏写完整口述稿。
