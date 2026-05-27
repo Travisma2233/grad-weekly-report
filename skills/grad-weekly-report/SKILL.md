@@ -6,9 +6,9 @@ author: grad-weekly-report contributors
 license: MIT
 ---
 
-> **致谢**：本 skill 的 stance / workflow / ethics / PPTX 构建参考素材改编自
-> [nature-skills](https://github.com/Yuan1z0825/nature-skills) (MIT © Yuan Yizhe)，
-> 详见 `references/` 与项目根目录 `LICENSE`。
+> **依赖**：本 skill 是一个**薄壳**。若已安装 [nature-skills](https://github.com/Yuan1z0825/nature-skills)
+> (MIT © Yuan Yizhe)，会自动复用其 stance / ethics / workflow / PPTX 工具链；否则回退到
+> 本仓库 `references/fallback_core.md` 的精简版。详见 Step 0。
 
 # Purpose
 
@@ -79,13 +79,27 @@ Run all 6 steps every time. Do not skip planning even if the user asks for slide
 
 ### 0. Load shared stance (always)
 
-Before step 1, Read these three short files once per session — they encode the non-negotiable stance the report must follow:
+Before step 1, load the "stance + ethics + output framing" core. **优先用上游 nature-skills，没装才用本仓库 fallback**：
 
-- [references/stance.md](references/stance.md) — *evidence-first, no fabrication*. Same stance the report must hold.
-- [references/ethics.md](references/ethics.md) — citation / AI usage / data integrity boundaries. Apply to any paper or dataset you mention in the report.
-- [references/output_format.md](references/output_format.md) — default output framing conventions.
+1. 用 Bash 探测 nature-skills 是否已安装：
+   ```bash
+   ls ~/.claude/skills/nature-writing/static/core/ 2>/dev/null \
+   || ls ~/.codex/skills/nature-writing/static/core/ 2>/dev/null
+   ```
+2. **若任意一条返回了文件列表**（即 nature-skills 已装），Read 以下三个文件：
+   - `<found-path>/stance.md`
+   - `<found-path>/output-format.md`
+   - 同时 Read `~/.claude/skills/_shared/core/ethics.md`（或 `~/.codex/...` 同位置）
+3. **若都没找到**，Read [references/fallback_core.md](references/fallback_core.md) 一份就够 —— 它把 stance / ethics / output format 三件事压缩到了几十行。
 
-These three are the "always_load" core, lifted from nature-skills. The remaining references (below) are loaded on demand.
+在 intake 消息里**告诉用户当前用了哪条路径**（"已检测到 nature-skills，使用上游完整规则" / "未检测到 nature-skills，使用本仓库 fallback 规则"），方便他判断要不要去装。
+
+写作 / PPT 阶段如果遇到棘手细节，也按同样的"上游优先 → fallback"逻辑去 Read：
+
+| 场景 | 上游路径（优先） | fallback |
+|------|------------------|----------|
+| 写作 8 步工作流 | `nature-writing/static/core/workflow.md` | 本 SKILL.md 第 3 步已含简化版，无需额外 fallback |
+| PPT 工具链 / 自审 loop | `nature-paper2ppt/SKILL.md` | 本 SKILL.md 「Toolchain Policy」 + 第 4 步已含够用版 |
 
 ### 1. Intake (one short turn)
 
@@ -116,7 +130,7 @@ If a field has no real content, write `（本周无）` rather than padding.
 
 Use [references/report_template.md](references/report_template.md) as the structure. Fill it from the content plan in step 2. Keep total length to **≤ 2 A4 pages** at 11pt unless the user asks for more.
 
-如果对"怎么把零散素材组织成有论证链的段落"没有把握，临时 Read [references/writing_workflow.md](references/writing_workflow.md) 的 8 步法（planning 1–3、drafting 4–6、checking 7–8），按其中 step 1–3 先写 one-sentence argument，再扩成各节。
+如果装了 nature-skills 且对论证链组织没把握，临时 Read `nature-writing/static/core/workflow.md` 的 8 步法（planning 1–3、drafting 4–6、checking 7–8），按其中 step 1–3 先写 one-sentence argument 再扩成各节。没装就跳过——周报 1–2 页规模本来也不太需要 8 步法。
 
 Writing rules:
 - 每个"进展" bullet 必须能回答 *做了什么 → 证据是什么 → 含义是什么*。
@@ -128,7 +142,7 @@ Writing rules:
 
 Use [references/slide_outline.md](references/slide_outline.md) as the default deck skeleton. Map the content plan onto slides one-to-one — same headline, same numbers, same evidence — so the deck and the PDF are obviously the same report.
 
-遇到具体工具问题（python-pptx 的 16:9 设置、字号策略、图表插入、文本溢出处理、headless 预览等），查阅 [references/pptx_construction.md](references/pptx_construction.md)（来自 nature-paper2ppt 的 PPTX 工具链与自审 loop，已按周报场景裁剪）。
+遇到具体工具问题（python-pptx 的 16:9 设置、字号策略、文本溢出处理、headless 预览等），若装了 nature-skills 可查阅 `nature-paper2ppt/SKILL.md`（更完整）；否则按下方 Slide rules + Toolchain Policy 已经够用。
 
 Slide rules (enforce in `python-pptx`):
 - 16:9, 标题 28–32pt, 正文 18–22pt, 备注栏写完整口述稿。

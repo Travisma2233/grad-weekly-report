@@ -4,7 +4,9 @@
 
 适用于湿实验、AI / 算法、文献驱动、理论推导等各种方向的研究生，按用户实际素材自适应章节权重。
 
-> 灵感与结构参考自 [nature-skills](https://github.com/Yuan1z0825/nature-skills)，独立维护，专注「周报」这一单一场景。
+> **设计**：薄壳 + 可选上游依赖。若已安装 [nature-skills](https://github.com/Yuan1z0825/nature-skills)，
+> 本 skill 自动复用其 stance / ethics / workflow / PPTX 工具链；未安装则用本仓库内置的精简 fallback。
+> 二者切换对用户透明，且 skill 会在 intake 阶段告知当前用了哪条路径。
 
 ---
 
@@ -20,9 +22,18 @@
 
 ## 安装
 
-这是一个 Claude Code / Codex 通用的 skill 目录。把 `skills/grad-weekly-report` 复制到对应的 skills 目录即可。
+### 推荐：先装 nature-skills（可选但建议）
 
-### Claude Code
+```bash
+git clone https://github.com/Yuan1z0825/nature-skills.git
+mkdir -p ~/.claude/skills
+for d in nature-skills/skills/nature-*; do cp -R "$d" ~/.claude/skills/; done
+cp -R nature-skills/skills/_shared ~/.claude/skills/   # 别忘了 _shared
+```
+
+不装也可以，本 skill 会自动用内置 fallback。
+
+### 装 grad-weekly-report
 
 ```bash
 git clone https://github.com/<your-name>/grad-weekly-report.git
@@ -30,14 +41,7 @@ mkdir -p ~/.claude/skills
 cp -R grad-weekly-report/skills/grad-weekly-report ~/.claude/skills/
 ```
 
-### Codex
-
-```bash
-mkdir -p ~/.codex/skills
-cp -R grad-weekly-report/skills/grad-weekly-report ~/.codex/skills/
-```
-
-安装后重启 Claude Code / Codex 让其重新加载 skills。
+Codex 用户把 `~/.claude/skills` 换成 `~/.codex/skills` 即可。装完重启 Claude Code / Codex 让 skill 列表刷新。
 
 ---
 
@@ -45,19 +49,20 @@ cp -R grad-weekly-report/skills/grad-weekly-report ~/.codex/skills/
 
 直接用自然语言触发，例如：
 
-> 帮我写本周研究生周报，素材在 `~/notes/2026-W22.md`，再附上 `runs/exp42/loss.png`。导师姓张，课题是 XX。要 PDF 和 PPT。
+> 用 grad-weekly-report，基于 `/Users/me/Desktop/本周素材/` 里的内容帮我生成本周周报，PDF 和 PPT 都要。
 
-或更轻量的：
+或：
 
-> 用 grad-weekly-report 生成本周周报，本周主要做了 A、B、C，遇到 D 问题，下周打算做 E。
+> 帮我把这周的实验记录 `~/notes/2026-W22.md` + 训练曲线 `runs/exp42/loss.png` 整理成研究生周报。导师姓张。
 
 skill 会：
 
-1. 一次性确认时间范围 / 输出格式 / 输入素材；
-2. 建一份内部内容计划，PDF 与 PPTX 共享；
-3. 用 Markdown 写正文，按 pandoc → weasyprint → reportlab 三级回退导出 PDF（解决 macOS / Linux 上中文字体差异导致 tofu 的问题）；
-4. 用 `python-pptx` 生成 6–10 页 16:9 幻灯片，「一论点一证据」排版；
-5. 跑一次自检（数字是否来自素材、中文是否渲染、PDF/PPT 是否一致），通过后再交付。
+1. 在 intake 阶段告诉你**当前用的是 nature-skills 上游路径还是 fallback**；
+2. 一次性确认时间范围 / 输出格式 / 输入素材；
+3. 建一份内部内容计划，PDF 与 PPTX 共享，避免漂移；
+4. 用 Markdown 写正文，按 pandoc → weasyprint → reportlab 三级回退导出 PDF（中文字体兼容）；
+5. 用 `python-pptx` 生成 6–10 页 16:9 幻灯片；
+6. 跑一次自检（数字是否来自素材、中文是否渲染、PDF/PPT 是否一致），通过后再交付。
 
 ---
 
@@ -85,32 +90,28 @@ grad-weekly-report/
 ├── .gitignore
 └── skills/
     └── grad-weekly-report/
-        ├── SKILL.md                       # 主入口，6 步工作流
+        ├── SKILL.md                       # 主入口，6 步工作流 + Step 0 自动检测上游
         └── references/
-            ├── report_template.md         # PDF 正文模板（本项目）
-            ├── slide_outline.md           # PPTX 默认骨架（本项目）
-            ├── stance.md                  # 证据优先的论证立场（改编自 nature-skills）
-            ├── writing_workflow.md        # 8 步写作流程（改编自 nature-skills）
-            ├── output_format.md           # 输出格式约定（改编自 nature-skills）
-            ├── ethics.md                  # 引用/数据/AI 边界（改编自 nature-skills）
-            └── pptx_construction.md       # python-pptx 工具链与自审 loop（改编自 nature-paper2ppt）
+            ├── report_template.md         # PDF 正文模板
+            ├── slide_outline.md           # PPTX 默认骨架
+            └── fallback_core.md           # nature-skills 未装时的精简 stance/ethics/格式
 ```
 
-> `references/` 中标注「改编自 nature-skills」的文件遵循上游 MIT 协议，
-> 归属 © Yuan Yizhe，本项目仅作小幅裁剪以适配周报场景。
+仓库里不再分发任何 nature-skills 的原始文件 —— 上游内容在运行时按需 Read，避免重复维护。
 
 ---
 
-## 贡献
+## 与 nature-skills 的边界
 
-欢迎 issue 与 PR。优先合并方向：
-
-- 不同学科（湿实验 / 理论 / 工程）的示例输入与产出对照
-- 更稳的 PDF 渲染回退路径
-- PPTX 排版细节优化（避免文本溢出、图文混排）
+| 任务 | 用谁 |
+|------|------|
+| 每周给导师的进展更新 / 组会周报 | **本 skill** |
+| 一次完整的论文阅读分享 PPT | nature-paper2ppt |
+| 写论文章节 / 改 Nature 风格英文 | nature-writing / nature-polishing |
+| 阶段性总结升级成 mini-paper | 本 skill 起草，再交给 nature-writing 精修 |
 
 ---
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE)。本仓库不再分发 nature-skills 源文件，仅在运行时按用户本地安装情况选择性加载。

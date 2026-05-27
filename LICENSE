@@ -2,11 +2,10 @@ MIT License
 
 Copyright (c) 2026 grad-weekly-report contributors
 
-Portions of this project (specifically the content under
-`skills/grad-weekly-report/references/stance.md`, `writing_workflow.md`,
-`output_format.md`, `ethics.md`, and `pptx_construction.md`) are adapted from
-nature-skills (https://github.com/Yuan1z0825/nature-skills),
-Copyright (c) 2026 Yuan Yizhe, released under the MIT License.
+This project is a thin orchestrator that, at runtime, optionally references
+content from nature-skills (https://github.com/Yuan1z0825/nature-skills,
+MIT © Yuan Yizhe) if the user has it installed. No upstream files are
+redistributed in this repository.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
